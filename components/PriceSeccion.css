@@ -1,0 +1,21 @@
+.PriceSeccion{
+    display: flex;
+    align-items: center;
+}
+
+.precio{
+    font-family: var(--font-fraunces);
+    color: var(--Green-500);
+    font-size: 28px;
+    font-weight: 700;
+
+    margin-right: 16px;
+}
+
+.descuento{
+    font-family: var(--font-monserrat);
+    color: var(--Grey);
+    font-size: var(--Font-size-paragraph);
+    font-weight: 700;
+    text-decoration: line-through;
+}
