@@ -1,10 +1,21 @@
 import "@/components/PriceSeccion.css"
 
-const PriceSeccion = () => {
+interface productoProps {
+  createdAt:string,
+  title:string,
+  image:string,
+  category:string,
+  description:string,
+  new_price:string,
+  old_price:string,
+  id:string
+}
+
+const PriceSeccion = ({producto}:{producto:productoProps}) => {
   return (
     <div className="PriceSeccion">
-        <span className="precio">$149.99</span>
-        <span className="descuento">$169.99</span>
+        <span className="precio">{producto.new_price}</span>
+        <span className="descuento">{producto.old_price}</span>
     </div>
   )
 }

@@ -5,15 +5,22 @@ import Image from "next/image"
 const imagenProducto = "/image-product-mobile.jpg";
 const imagenProductoDesk = "/image-product-desktop.jpg";
 
-const ProductCard = () => {
+interface productoProps {
+  createdAt:string,
+  title:string,
+  image:string,
+  category:string,
+  description:string,
+  new_price:string,
+  old_price:string,
+  id:string
+}
+
+const ProductCard = ({producto}:{producto:productoProps}) => {
   return (
     <div className="contenedor">
-        {/* <Image  src={imagenProducto} alt="Imagen del producto" className="imagen" width={350} height={350}/> */}
-        <picture>
-            <source media="(min-width: 755px)" srcSet={imagenProductoDesk} />
-            <Image src={imagenProducto} alt="Imagen del producto" className="imagen" width={350} height={350}/>
-        </picture>
-        <ProductDetails/>
+      <img key={`${producto.id}`} src={`${producto.image}`} alt="Imagen del producto" className="imagen"/>
+      <ProductDetails producto={producto}/>
     </div>
   )
 }
